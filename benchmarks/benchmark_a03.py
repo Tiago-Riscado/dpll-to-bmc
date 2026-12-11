@@ -16,7 +16,7 @@ from a03_mubmc import (
     to_pnf,
 )
 
-
+# Mede o custo da verificação de uma propriedade até ao limite
 def measure_property(bmc: BoundedModelChecker, formula, max_bound: int):
     neg_pnf = to_pnf(formula, negated=True)
     solver = DPLLSolver()
@@ -62,7 +62,7 @@ def measure_property(bmc: BoundedModelChecker, formula, max_bound: int):
     elapsed_ms = (t1 - t0) * 1000.0
     return status, final_k, total_vars, total_clauses, total_calls, elapsed_ms
 
-
+# Executa os ensaios para cada combinação
 def run_suite(while_file: str, prop_file: str, bounds: list[int]):
     with open(while_file, "r", encoding="utf-8") as f:
         prog_src = f.read()
@@ -85,8 +85,8 @@ def run_suite(while_file: str, prop_file: str, bounds: list[int]):
 
 
 if __name__ == "__main__":
-    # 1. Escalabilidade no exemplo oficial counter.while
+    # Escalabilidade no exemplo counter.while
     run_suite(str(ROOT / "examples" / "counter.while"), str(ROOT / "examples" / "counter.prop"), bounds=[3, 5, 7, 10])
 
-    # 2. Escalabilidade com nondet() e laços infinitos
+    # Escalabilidade com nondet() e laços infinitos
     run_suite(str(ROOT / "examples" / "nondet_loop.while"), str(ROOT / "examples" / "nondet_loop.prop"), bounds=[2, 4, 6, 8])
