@@ -12,6 +12,8 @@ Um *model checker* limitado (*bounded model checker*) para a linguagem μWhile, 
 
 O A03 importa o A01 e o A02 quando estão na mesma pasta e, caso contrário, usa as cópias internas, o que permite executar cada ficheiro isoladamente.
 
+A cada profundidade, o μBMC procura uma execução que satisfaça o estado inicial, as transições e a negação da propriedade. A implementação usa as portas booleanas do A02. A disjunção é codificada diretamente em CNF, a implicação usa a disjunção com o antecedente negado e a equivalência usa a negação do XOR. Estas operações implementam as mesmas tabelas de verdade que as expressões construídas apenas com negação e conjunção.
+
 ## Estrutura do repositório
 
 ```
@@ -24,16 +26,16 @@ O A03 importa o A01 e o A02 quando estão na mesma pasta e, caso contrário, usa
 │   └── edges_case.*     # caso de fronteira (3 propriedades)
 ├── tests/
 │   └── validar.py       # validação automática
-├── benchmarks/
-│   ├── benchmark_a03.py # medições de custo
-│   └── resultados.txt   # execução usada no relatório
-└── docs/
-    └── Relatorio_TP2.pdf    # artigo final
+└── benchmarks/
+    ├── benchmark_a03.py # medições de custo
+    └── resultados.txt   # execução usada no relatório
 ```
+
+O artigo `Relatorio_TP2.pdf` e a apresentação `Apresentacao.pdf` acompanham o arquivo `TP2.zip` na entrega.
 
 ## Requisitos
 
-- Versão de referência: Python 3.12.16 (compatível com 3.9 ou superior).
+- Testado com Python 3.12.16.
 - Sem dependências externas: usa apenas a biblioteca padrão.
 
 ## Como testar
@@ -162,3 +164,14 @@ check LTL F at(increment);
 - `at(etiqueta)` é verdadeiro quando o controlo está na instrução com essa etiqueta.
 - `nondet()` escolhe um valor arbitrário da largura declarada.
 - Um `UNSAT` em todas as profundidades até `--max-bound` exclui contraexemplos até esse limite, mas não prova a propriedade em geral.
+
+
+## Resultados de referência
+
+| Programa | Limite | Contraexemplos |
+|---|---:|---|
+| `counter` | 10 | C3 no passo 6, antes de HALT |
+| `nondet_loop` | 8 | N1 no passo 2 e N2 no passo 2 com regresso ao passo 1 |
+| `edges_case` | 5 | E3 no passo 2, quando a soma em três bits passa de 7 para 0 |
+
+O benchmark numera as propriedades a partir de P1 em cada programa. Por exemplo, P3 corresponde a C3 em `counter` e a N3 em `nondet_loop`. Para N3 com limite 8, a última consulta consumiu 511 das 836 chamadas ao DPLL. Estes valores dependem da instância e da heurística de pesquisa.
