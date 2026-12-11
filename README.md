@@ -28,7 +28,7 @@ A cada profundidade, o μBMC procura uma execução que satisfaça o estado inic
 │   └── validar.py       # validação automática
 └── benchmarks/
     ├── benchmark_a03.py # medições de custo
-    └── resultados.txt   # execução usada no relatório
+    └── resultados.txt   # resultados de referência do benchmark
 ```
 
 ## Requisitos
