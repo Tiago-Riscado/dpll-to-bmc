@@ -16,6 +16,7 @@ from a03_mubmc import (
     to_pnf,
 )
 
+
 # Mede o custo da verificação de uma propriedade até ao limite
 def measure_property(bmc: BoundedModelChecker, formula, max_bound: int):
     neg_pnf = to_pnf(formula, negated=True)
@@ -61,6 +62,7 @@ def measure_property(bmc: BoundedModelChecker, formula, max_bound: int):
     t1 = time.perf_counter()
     elapsed_ms = (t1 - t0) * 1000.0
     return status, final_k, total_vars, total_clauses, total_calls, elapsed_ms
+
 
 # Executa os ensaios para cada combinação
 def run_suite(while_file: str, prop_file: str, bounds: list[int]):
