@@ -35,7 +35,7 @@ O artigo `Relatorio_TP2.pdf` e a apresentação `Apresentacao.pdf` acompanham o 
 
 ## Requisitos
 
-- Testado com Python 3.12.16.
+- Versão de referência: Python 3.12.16 (compatível com 3.9 ou superior).
 - Sem dependências externas: usa apenas a biblioteca padrão.
 
 ## Como testar
