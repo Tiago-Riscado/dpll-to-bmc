@@ -33,7 +33,7 @@ O A03 importa o A01 e o A02 quando estão na mesma pasta e, caso contrário, usa
 
 ## Requisitos
 
-- Versão de referência para reproduzir os testes: Python 3.12.16.
+- Versão de referência: Python 3.12.16 (compatível com 3.9 ou superior).
 - Sem dependências externas: usa apenas a biblioteca padrão.
 
 ## Como testar
