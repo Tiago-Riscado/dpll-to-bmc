@@ -251,10 +251,7 @@ except ImportError:
                     val |= (1 << idx)
             return val
 
-
-# =====================================================================
 # EXCEÇÕES, TOKENIZER E AST (A03 - muBMC)
-# =====================================================================
 
 class ParseError(Exception):
     pass
@@ -467,9 +464,7 @@ class LTLR:
 LTLFormula = Union[LTLAtom, LTLBool, LTLNot, LTLAnd, LTLOr, LTLX, LTLF, LTLG, LTLU, LTLR]
 
 
-# =====================================================================
 # PARSERS (.while e .prop)
-# =====================================================================
 
 WHILE_KEYWORDS = {"var", "begin", "end", "skip", "nondet", "if", "then", "else", "while", "do", "not", "and"}
 PROP_KEYWORDS = {"check", "LTL", "at", "halted", "not", "and", "X", "F", "G", "U"}
@@ -723,10 +718,7 @@ def parse_ltl_primary(tz: Tokenizer) -> LTLFormula:
     pred = parse_primary_pred(tz, allow_temporal_atoms=True)
     return LTLAtom(pred)
 
-
-# =====================================================================
 # TYPE CHECKING
-# =====================================================================
 
 def check_expr_type(expr: Expr, decls: Dict[str, VarDecl]) -> Optional[int]:
     if isinstance(expr, VarExpr):
@@ -824,10 +816,7 @@ def typecheck_ltl(f: LTLFormula, prog: WhileProgram, label_map: Dict[str, int]):
         typecheck_ltl(f.left, prog, label_map)
         typecheck_ltl(f.right, prog, label_map)
 
-
-# =====================================================================
 # GRAFO DE CONTROLO (CFG)
-# =====================================================================
 
 @dataclass
 class CFGNode:
@@ -957,10 +946,7 @@ def build_cfg(prog: WhileProgram) -> Tuple[List[CFGNode], int, Dict[str, int], D
 
     return nodes, entry_pc, label_to_pc, pc_to_label
 
-
-# =====================================================================
 # FORMA NORMAL POSITIVA (PNF) PARA LTL
-# =====================================================================
 
 def to_pnf(formula: LTLFormula, negated: bool = False) -> LTLFormula:
     if isinstance(formula, LTLNot):
@@ -1007,10 +993,7 @@ def to_pnf(formula: LTLFormula, negated: bool = False) -> LTLFormula:
 
     raise ValueError(f"Operador LTL desconhecido: {formula}")
 
-
-# =====================================================================
 # CODIFICAÇÃO BMC + LATVALA ET AL. (SECÇÃO 3)
-# =====================================================================
 
 class BoundedModelChecker:
     def __init__(self, prog: WhileProgram, nodes: List[CFGNode], entry_pc: int, label_to_pc: Dict[str, int]):
@@ -1280,10 +1263,7 @@ class BoundedModelChecker:
 
         return None
 
-
-# =====================================================================
 # EXECUÇÃO CLI
-# =====================================================================
 
 def format_pc(pc_val: int, pc_to_label: Dict[int, str]) -> str:
     if pc_val in pc_to_label:
