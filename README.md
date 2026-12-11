@@ -28,17 +28,19 @@ O A03 importa o A01 e o A02 quando estão na mesma pasta e, caso contrário, usa
 │   ├── benchmark_a03.py # medições de custo
 │   └── resultados.txt   # execução usada no relatório
 └── docs/
-    └── relatorio.tex    # relatório (LaTeX)
+    └── Relatorio_TP2.pdf    # artigo final
 ```
 
 ## Requisitos
 
-- Python 3.9 ou superior (testado com Python 3.12).
+- Versão de referência para reproduzir os testes: Python 3.12.16.
 - Sem dependências externas: usa apenas a biblioteca padrão.
 
 ## Como testar
 
-Todos os comandos são executados a partir da raiz do repositório.
+Executa os comandos a partir da raiz do repositório, onde se encontra este README. Os exemplos com `printf` usam Bash. Se necessário, substitui `python` por `python3` ou, no Windows, por `py -3.12`.
+
+O A01 e o A02 aguardam dados na entrada padrão até ao fim da entrada. Usa os comandos da secção 4 para fornecer os dados diretamente. A validação pode demorar alguns segundos e só apresenta a mensagem de sucesso no fim. Executa-a sem a opção `-O`, que desativa as asserções.
 
 ### 1. Validação automática
 
@@ -76,7 +78,9 @@ LTL NO COUNTEREXAMPLE UP TO 10
 LTL NO COUNTEREXAMPLE UP TO 10
 ```
 
-A terceira propriedade, `(x < 3) U halted`, falha com um contraexemplo de profundidade 6. Os outros dois programas:
+A terceira propriedade, `(x < 3) U halted`, falha com um contraexemplo de profundidade 6. Nesse passo, `x = 3` e o programa ainda está a testar a condição. Só no passo 7 chega a `HALT`. Por isso, na quarta propriedade, `X halted` já é verdadeiro no passo 6.
+
+Para testar os outros dois programas, executa
 
 ```bash
 python src/a03_mubmc.py examples/nondet_loop.while examples/nondet_loop.prop --max-bound 8
@@ -103,7 +107,9 @@ LTL COUNTEREXAMPLE
 python benchmarks/benchmark_a03.py
 ```
 
-Imprime, para cada propriedade e limite, o resultado, o número de variáveis e de cláusulas da última CNF, as chamadas acumuladas ao DPLL e o tempo. Os resultados, as variáveis, as cláusulas e as chamadas coincidem com `benchmarks/resultados.txt`; os tempos dependem da máquina. Para guardar uma nova execução:
+O benchmark executa 32 combinações de propriedade e limite, 20 para `counter` e 12 para `nondet_loop`. O programa `edges_case` faz parte da validação automática.
+
+Para cada combinação, o benchmark apresenta o resultado, o número de variáveis e de cláusulas da última CNF, as chamadas acumuladas ao DPLL e o tempo. Os resultados, as variáveis, as cláusulas e as chamadas coincidem com `benchmarks/resultados.txt`; os tempos dependem da máquina. Para guardar uma nova execução:
 
 ```bash
 python benchmarks/benchmark_a03.py > benchmarks/resultados_novo.txt
@@ -126,7 +132,7 @@ Resultado esperado: `UNSAT` e `SAT`, respetivamente.
 printf '3\nx = 7\nx + 1 = 0\n' | python src/a02_bitblaster.py
 ```
 
-Resultado esperado: `SAT`, seguido de um modelo. Em três bits, `7 + 1` é igual a `0` módulo 8.
+A saída padrão (`stdout`) contém `SAT`. O programa escreve o modelo `x = 111` no canal de erro padrão (`stderr`). A ordem de apresentação no terminal pode variar. Em três bits, `7 + 1` é igual a `0` módulo 8.
 
 ## Formato de entrada do A03
 
@@ -141,15 +147,17 @@ begin
 end
 ```
 
-Ficheiro de propriedades (`.prop`), uma propriedade por linha:
+O ficheiro `examples/counter.prop` contém cinco propriedades. Cada declaração termina em `;`.
 
 ```
 check LTL G (x < 4);
+check LTL F halted;
 check LTL (x < 3) U halted;
+check LTL (x < 3) U (X halted);
 check LTL F at(increment);
 ```
 
-- Operadores temporais: `G`, `F`, `X`, `U`.
+- Os operadores temporais são `G` (sempre), `F` (agora ou no futuro), `X` (no estado seguinte) e `U` (até, com ocorrência obrigatória do segundo operando).
 - `halted` é verdadeiro no estado terminal.
 - `at(etiqueta)` é verdadeiro quando o controlo está na instrução com essa etiqueta.
 - `nondet()` escolhe um valor arbitrário da largura declarada.
