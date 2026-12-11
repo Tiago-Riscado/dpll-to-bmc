@@ -1,4 +1,3 @@
-"""Executar com python validar.py, sem dependências externas."""
 import itertools
 from pathlib import Path
 import shutil
