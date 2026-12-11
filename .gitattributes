@@ -1,0 +1,4 @@
+* text=auto
+*.py text eol=lf
+*.while text eol=lf
+*.prop text eol=lf

@@ -1,0 +1,8 @@
+var x:3 = 7;
+begin
+  check_if: if x = 7 then
+  else
+    x := 2
+  end;
+  inc: x := x + 1
+end

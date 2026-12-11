@@ -1,0 +1,3 @@
+check LTL G (not (x = 3));
+check LTL G (F (x = 2));
+check LTL G (not (3 < x));

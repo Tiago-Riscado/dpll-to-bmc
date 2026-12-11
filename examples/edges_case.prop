@@ -1,0 +1,3 @@
+check LTL F (halted and (x = 0));
+check LTL G (not (x = 2));
+check LTL G (not (x = 0));
