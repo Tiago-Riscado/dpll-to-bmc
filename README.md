@@ -31,8 +31,6 @@ A cada profundidade, o μBMC procura uma execução que satisfaça o estado inic
     └── resultados.txt   # execução usada no relatório
 ```
 
-O artigo `Relatorio_TP2.pdf` e a apresentação `Apresentacao.pdf` acompanham o arquivo `TP2.zip` na entrega.
-
 ## Requisitos
 
 - Versão de referência: Python 3.12.16 (compatível com 3.9 ou superior).
