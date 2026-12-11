@@ -14,7 +14,7 @@ import a01_dpll as sat
 import a02_bitblaster as bv
 import a03_mubmc as mc
 
-
+# Compara o DPLL com a tabela de verdade
 def validar_cnf():
     clausulas = [[], [1], [-1], [2], [-2], [1, 2], [1, -2], [-1, 2], [-1, -2]]
     candidatos = list(itertools.product([1, -1], [2, -2]))
@@ -27,7 +27,7 @@ def validar_cnf():
         if modelo is not None:
             assert satisfaz(modelo)
 
-
+# Testa as operações com vetores de 1 a 3 bits
 def validar_bits():
     for largura in range(1, 4):
         modulo = 2 ** largura
@@ -50,7 +50,7 @@ def validar_bits():
             alternativa = [-lit if lit in modelo else lit for lit in resultados]
             assert solver.solve(bb.clauses + [alternativa]) is None
 
-
+# Verifica as propriedades LTL e devolve os contraexemplos encontrados
 def verificar(fonte, props, limite):
     prog = mc.parse_while_program(fonte)
     nodes, entry, labels, names = mc.build_cfg(prog)
@@ -63,7 +63,7 @@ def verificar(fonte, props, limite):
             k, loop, trace = res
             yield k, loop, [(names.get(pc, pc), vals['x']) for pc, vals in trace]
 
-
+# Compara os resultados dos exemplos com os valores esperados
 def validar_programas():
     contador = [('loop', 0), ('increment', 0), ('loop', 1), ('increment', 1),
                 ('loop', 2), ('increment', 2), ('loop', 3)]
@@ -81,7 +81,7 @@ def validar_programas():
     props = 'check LTL G (not (0 = 2)); check LTL (x = 0 and F halted);'
     assert list(verificar(fonte, props, 3)) == [None, None]
 
-
+# Testa cada módulo em separado
 def validar_isolamento():
     for nome in ['a01_dpll', 'a02_bitblaster', 'a03_mubmc']:
         with tempfile.TemporaryDirectory() as tmp:
