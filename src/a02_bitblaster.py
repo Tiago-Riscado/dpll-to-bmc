@@ -79,7 +79,6 @@ except ImportError:
 
 
 class BitBlaster:
-    """Biblioteca de Bit-Blasting utilizada pelo A03 (muBMC) e testes de circuitos."""
 
     def __init__(self, width=None):
         self.default_width = width
@@ -250,10 +249,7 @@ class BitBlaster:
                 val |= (1 << idx)
         return val
 
-
-# =====================================================================
 # Execução autónoma para o Codeboard/Yoda (A02) usando o DPLL do A01
-# =====================================================================
 def run_a02_cli():
     sys.setrecursionlimit(1000000)
 
